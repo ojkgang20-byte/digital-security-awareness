@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Digital Security Awareness promotes cybersecurity education, cybercrime prevention and digital safety in South Africa.">
+
+  <title>Digital Security Awareness | DSA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #071426;
+      color: #f2f7ff;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #0b1d35;
+      padding: 20px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #183b60;
+    }
+
+    .brand {
+      color: #42c7f5;
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #dceaff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #42c7f5;
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 40%, #123d68 0%, transparent 38%),
+        linear-gradient(120deg, #071426, #0c2949);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: #42c7f5;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: #42c7f5;
+    }
+
+    .hero p {
+      color: #c4d6eb;
+      font-size: 18px;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: #42c7f5;
+      color: #071426;
+      text-decoration: none;
+      padding: 14px 27px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .hero-button:hover {
+      background: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    .hero-visual {
+      margin-left: auto;
+      font-size: 125px;
+      color: #42c7f5;
+      text-shadow: 0 15px 35px rgba(66,199,245,0.35);
+      transform: perspective(500px) rotateY(-15deg);
+      padding: 20px;
+    }
+
+    .section {
+      padding: 75px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      color: #42c7f5;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #b8cce2;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .intro {
+      background: #0c2038;
+    }
+
+    .intro-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .intro-content p {
+      color: #d0deee;
+      margin-bottom: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #102b49, #0a1b30);
+      border: 1px solid #1b466d;
+      padding: 28px;
+      border-radius: 15px;
+      transition: 0.3s;
+      transform-style: preserve-3d;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    .card:hover {
+      transform: perspective(700px) rotateX(3deg) rotateY(-3deg) translateY(-7px);
+      border-color: #42c7f5;
+    }
+
+    .card-icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #42c7f5;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #c4d6eb;
+      font-size: 14px;
+    }
+
+    .card a {
+      display: inline-block;
+      color: #42c7f5;
+      margin-top: 16px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .mission {
+      background: linear-gradient(120deg, #0c2949, #071426);
+      text-align: center;
+    }
+
+    .mission-content {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .mission h2 {
+      color: #42c7f5;
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .mission p {
+      color: #d0deee;
+    }
+
+    .founder-credit {
+      margin-top: 30px;
+      color: #42c7f5;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      background: #050e1b;
+      padding: 35px 8%;
+      text-align: center;
+      color: #9fb5ce;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #42c7f5;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 65px 7%;
+      }
+
+      .hero-visual {
+        font-size: 80px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        display: block;
+      }
+
+      nav {
+        margin-top: 18px;
+        gap: 12px;
+      }
+
+      .hero {
+        display: block;
+        text-align: center;
+      }
+
+      .hero-visual {
+        margin: 25px auto 0;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 55px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">DSA | DIGITAL SECURITY AWARENESS</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About DSA</a>
+    <a href="founder.html">Founder</a>
+    <a href="cybercrime.html">Cybercrime</a>
+    <a href="learning-centre.html">Learning Centre</a>
+    <a href="quizzes.html">Quizzes</a>
+    <a href="report-cybercrime.html">Report Cybercrime</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Knowledge • Awareness • Protection</div>
+
+    <h1>
+      Creating a <span>Safer Digital World</span> Through Knowledge
+    </h1>
+
+    <p>
+      Welcome to Digital Security Awareness (DSA), a platform
+      dedicated to educating individuals, communities, schools
+      and businesses about cybercrime, online threats and
+      responsible digital practices.
+    </p>
+
+    <a href="cybercrime.html" class="hero-button">
+      Explore Cybercrime Awareness
+    </a>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">🛡️</div>
+</section>
+
+<section class="section intro">
+  <div class="intro-content">
+    <div class="section-heading">
+      <h2>Welcome to DSA</h2>
+      <p>Understanding threats is the first step towards preventing them.</p>
+    </div>
+
+    <p>
+      Technology has transformed how we communicate, work,
+      learn and conduct business. However, the digital environment
+      also presents risks that can affect individuals, families,
+      organisations and communities.
+    </p>
+
+    <p>
+      Digital Security Awareness aims to make cybersecurity
+      knowledge accessible, practical and relevant to everyday life.
+      Our focus is education, prevention, awareness and responsible
+      use of digital technology.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>Explore Digital Security Awareness</h2>
+    <p>
+      Learn, understand and develop the knowledge needed
+      to navigate the digital world more safely.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Cybercrime Awareness</h3>
+      <p>
+        Understand different forms of cybercrime, how criminals
+        operate and how to protect yourself.
+      </p>
+      <a href="cybercrime.html">Explore awareness →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>Learning Centre</h3>
+      <p>
+        Access educational information, digital safety guidance
+        and practical cybersecurity lessons.
+      </p>
+      <a href="learning-centre.html">Start learning →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Cybersecurity Quizzes</h3>
+      <p>
+        Test your knowledge and learn how to recognise
+        common online threats.
+      </p>
+      <a href="quizzes.html">Test your knowledge →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🚨</div>
+      <h3>Report Cybercrime</h3>
+      <p>
+        Find relevant South African reporting channels
+        and guidance on responding to cyber incidents.
+      </p>
+      <a href="report-cybercrime.html">Find reporting channels →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h3>Scam Alerts</h3>
+      <p>
+        Learn about emerging scams, fraud techniques
+        and practical ways to avoid becoming a victim.
+      </p>
+      <a href="scam-alerts.html">View safety alerts →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">👨‍💻</div>
+      <h3>About the Founder</h3>
+      <p>
+        Discover the professional background and vision
+        behind Digital Security Awareness.
+      </p>
+      <a href="founder.html">Meet the founder →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section mission">
+  <div class="mission-content">
+    <h2>Our Commitment</h2>
+
+    <p>
+      We believe that digital security is a shared responsibility.
+      Through knowledge, awareness and education, we can help
+      build a safer and more informed digital society.
+    </p>
+
+    <div class="founder-credit">FOUNDED BY OJ KGANG</div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Digital Security Awareness (DSA)</strong></p>
+  <p>Creating a Safer Digital World Through Knowledge</p>
+  <p>Stay Alert. Stay Secure.</p>
+  <p>© 2026 Digital Security Awareness. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
