@@ -21,11 +21,15 @@ h2{color:#55e2f3}
 .hero h2{font-size:1.8rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .card{background:#0a1d32;border:1px solid #1c4965;border-radius:14px;padding:22px;text-align:center;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 12px 25px #00c8e833}
-.icon{font-size:40px;margin-bottom:10px}
+.card:hover{transform:translateY(-7px);box-shadow:0 12px 25px #00c8e833}
+.social-icon{width:75px;height:75px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:44px;font-weight:bold}
+.facebook{background:#1877F2;color:white}
+.whatsapp{background:#25D366;color:white;border-radius:50%}
+.youtube{background:#FF0000;color:white}
+.email-icon{background:#00c8e8;color:#061526}
 .card h3{margin:8px 0}
 .card p{color:#b7d0df}
-.btn{display:inline-block;padding:11px 17px;background:#00c8e8;color:#061526;text-decoration:none;border-radius:8px;font-weight:bold;margin-top:10px;overflow-wrap:anywhere}
+.btn{display:inline-block;padding:11px 17px;background:#00c8e8;color:#061526;text-decoration:none;border-radius:8px;font-weight:bold;margin-top:10px;border:0;cursor:pointer}
 .btn:hover{background:#7cecff}
 .email{color:#65eaff;overflow-wrap:anywhere}
 .note{color:#b7d0df;font-size:.95rem}
@@ -65,29 +69,41 @@ footer{text-align:center;padding:25px;color:#a9c5d6;border-top:1px solid #1c4965
 <div class="cards">
 
 <div class="card">
-<div class="icon">✉️</div>
+<div class="social-icon email-icon">✉</div>
 <h3>Email</h3>
 <p>For general enquiries, educational engagement, collaboration and cybersecurity awareness initiatives.</p>
 <p class="email"><strong>digitalsecurityawareness@gmail.com</strong></p>
-<a class="btn" href="mailto:digitalsecurityawareness@gmail.com">Email DSA</a>
+<button class="btn" onclick="copyEmail()">Copy Email Address</button>
+<a class="btn" href="mailto:digitalsecurityawareness@gmail.com">Send Email</a>
+<p id="emailMessage" class="note" aria-live="polite"></p>
 </div>
 
 <div class="card">
-<div class="icon">📘</div>
+<div class="social-icon facebook">f</div>
 <h3>Facebook</h3>
 <p>Connect with DSA and follow our cybersecurity awareness content, discussions and updates.</p>
 <a class="btn" href="https://www.facebook.com/profile.php?id=61589210004414" target="_blank" rel="noopener">Visit Facebook Page</a>
 </div>
 
 <div class="card">
-<div class="icon">📱</div>
+<div class="social-icon whatsapp">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C13.1 4 4.3 12.7 4.3 23.5C4.3 27.1 5.3 30.5 7.1 33.4L4 44L14.9 41.1C17.7 42.6 20.8 43.4 24 43.4C34.9 43.4 43.7 34.7 43.7 23.9C43.7 13.1 34.9 4 24 4Z" fill="white"/>
+<path d="M19.2 15.3C18.5 15.3 17.9 15.6 17.5 16.2C16.7 17.1 15.4 18.6 15.4 21.2C15.4 23.8 17.3 26.5 17.6 26.9C17.9 27.3 21.3 32.8 26.7 34.9C31 36.6 31.9 36.2 32.8 36.1C33.7 36 35.8 34.8 36.3 33.4C36.8 32 36.8 30.9 36.5 30.6C36.2 30.3 35.4 30 34.5 29.6C33.6 29.2 32.3 28.6 31.5 28.3C30.7 28 30.2 27.9 29.7 28.6C29.2 29.3 27.9 30.8 27.5 31.2C27.1 31.6 26.7 31.7 25.9 31.3C25.1 30.9 22.5 30 20.3 27.9C18.6 26.3 17.5 24.3 17.2 23.5C16.9 22.7 17.2 22.3 17.5 21.9C17.8 21.5 18.2 21.1 18.5 20.7C18.8 20.3 18.9 20 19.1 19.6C19.3 19.2 19.2 18.8 19.1 18.5C19 18.2 18.1 16.1 17.7 15.6C17.5 15.4 17.3 15.3 19.2 15.3Z" fill="#25D366"/>
+</svg>
+</div>
 <h3>WhatsApp Channel</h3>
 <p>Follow our WhatsApp Channel for cybersecurity awareness information, safety tips and digital security updates.</p>
 <a class="btn" href="https://whatsapp.com/channel/0029VbD4iNJ3wtbBOGTkOJ0W" target="_blank" rel="noopener">Follow WhatsApp Channel</a>
 </div>
 
 <div class="card">
-<div class="icon">▶️</div>
+<div class="social-icon youtube">
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="9" width="42" height="30" rx="9" fill="white"/>
+<path d="M20 16L32 24L20 32V16Z" fill="#FF0000"/>
+</svg>
+</div>
 <h3>YouTube</h3>
 <p>Explore our YouTube platform for digital security awareness content and educational videos as they become available.</p>
 <a class="btn" href="https://youtube.com/@ojkgang3291" target="_blank" rel="noopener">Visit YouTube Channel</a>
@@ -100,27 +116,22 @@ footer{text-align:center;padding:25px;color:#a9c5d6;border-top:1px solid #1c4965
 <h2>Engage with Digital Security Awareness</h2>
 <p>DSA welcomes opportunities to promote digital safety, cybersecurity awareness and responsible online behaviour.</p>
 <div class="cards">
-
 <div class="card">
 <h3>Schools and Learners</h3>
 <p>Cybersecurity awareness, online safety education, digital responsibility and safer internet practices for learners and educational communities.</p>
 </div>
-
 <div class="card">
 <h3>Businesses and Organisations</h3>
 <p>Cybersecurity awareness, fraud prevention education, information security awareness and responsible digital practices.</p>
 </div>
-
 <div class="card">
 <h3>Communities and Families</h3>
 <p>Awareness of online scams, identity theft, cyberbullying, digital exploitation and practical online protection.</p>
 </div>
-
 <div class="card">
 <h3>Educational Collaboration</h3>
 <p>Opportunities to share knowledge, promote cybersecurity education and support digital awareness initiatives.</p>
 </div>
-
 </div>
 </section>
 
@@ -146,6 +157,36 @@ footer{text-align:center;padding:25px;color:#a9c5d6;border-top:1px solid #1c4965
 <p>Creating a Safer Digital World Through Knowledge</p>
 <p>Stay Alert. Stay Secure.</p>
 </footer>
+
+<script>
+function copyEmail(){
+ const email="digitalsecurityawareness@gmail.com";
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(email).then(()=>{
+   document.getElementById("emailMessage").textContent="Email address copied. You can paste it into your email application.";
+  }).catch(()=>{
+   copyFallback(email);
+  });
+ }else{
+  copyFallback(email);
+ }
+}
+function copyFallback(email){
+ const textarea=document.createElement("textarea");
+ textarea.value=email;
+ textarea.style.position="fixed";
+ textarea.style.left="-9999px";
+ document.body.appendChild(textarea);
+ textarea.select();
+ try{
+  document.execCommand("copy");
+  document.getElementById("emailMessage").textContent="Email address copied. You can paste it into your email application.";
+ }catch(e){
+  document.getElementById("emailMessage").textContent="Please manually copy: "+email;
+ }
+ document.body.removeChild(textarea);
+}
+</script>
 
 </body>
 </html>
