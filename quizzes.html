@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Awareness Quiz | DSA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:#eaf7ff;line-height:1.6}
+header{background:#0b2038;padding:25px 18px;text-align:center;border-bottom:2px solid #00c8e8}
+header h1{color:#00d5f2;margin:0}
+header p{color:#c4dce9}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;padding:14px;background:#102943}
+nav a{color:#62e5f5;text-decoration:none;font-weight:bold}
+nav a:hover{color:white}
+.container{max-width:900px;margin:30px auto;padding:0 18px}
+.panel{background:#102943;border:1px solid #1c4965;border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:0 8px 22px #0005}
+h2{color:#55e2f3}
+.question{padding:17px;margin:16px 0;background:#0a1d32;border-radius:10px;border-left:3px solid #00c8e8}
+.question p{font-weight:bold;margin-top:0}
+label{display:block;padding:8px;margin:5px 0;border-radius:7px;cursor:pointer}
+label:hover{background:#173b57}
+input{margin-right:9px;accent-color:#00c8e8}
+button{background:#00c8e8;color:#061526;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#7cecff;transform:translateY(-2px)}
+#result{display:none;background:#092f43;padding:20px;border-radius:10px;margin-top:20px}
+.feedback{color:#bcefff}
+footer{text-align:center;padding:25px;color:#a9c5d6;border-top:1px solid #1c4965;margin-top:40px}
+.small{color:#b7d0df;font-size:.94rem}
+</style>
+</head>
+<body>
+<header>
+<h1>DSA Cybersecurity Awareness Quiz</h1>
+<p>Creating a Safer Digital World Through Knowledge</p>
+<strong>Stay Alert. Stay Secure.</strong>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About DSA</a>
+<a href="founder.html">Founder</a>
+<a href="cybercrime.html">Cybercrime Centre</a>
+<a href="learning-centre.html">Learning Centre</a>
+<a href="quizzes.html">Quizzes</a>
+</nav>
+
+<main class="container">
+<section class="panel">
+<h2>Test Your Cybersecurity Knowledge</h2>
+<p>Welcome to the Digital Security Awareness quiz. Answer the questions below to assess your understanding of cybercrime, online safety and digital security.</p>
+<p class="small">Select one answer for each question, then click Submit Answers to see your score and feedback. This quiz is for awareness and educational purposes.</p>
+</section>
+
+<form id="quizForm" class="panel">
+<div id="questions"></div>
+<button type="submit">Submit Answers</button>
+<button type="button" id="resetBtn">Try Again</button>
+<div id="result" aria-live="polite" role="status"></div>
+</form>
+</main>
+
+<footer>
+<p>Digital Security Awareness (DSA)</p>
+<p>Stay Alert. Stay Secure.</p>
+</footer>
+
+<script>
+const quiz = [
+{q:"1. What is phishing?",a:["A method of protecting a computer","A deceptive attempt to obtain sensitive information","A type of computer hardware","A secure way to store passwords"],c:1,e:"Phishing uses deceptive messages or websites to trick people into revealing information or taking unsafe actions."},
+{q:"2. What should you do if you receive a suspicious banking message with a link?",a:["Click immediately","Share it with friends","Avoid the link and verify through official banking channels","Reply with your PIN"],c:2,e:"Do not use suspicious links. Contact your bank using its official app, website or verified contact details."},
+{q:"3. Which password is generally the strongest?",a:["12345678","Your first name","A long, unique passphrase","Your date of birth"],c:2,e:"Use long, unique passwords or passphrases. A password manager can help you manage them."},
+{q:"4. What is identity theft?",a:["Using someone else's personal information without permission","Updating your profile","Changing your phone","Creating a new email address"],c:0,e:"Identity theft involves the unauthorised use of another person's identity or personal information."},
+{q:"5. What is the safest response to an unexpected email attachment?",a:["Open it immediately","Check whether the sender and attachment are legitimate","Forward it to everyone","Disable your antivirus"],c:1,e:"Unexpected attachments can contain malicious software. Verify the sender before opening them."},
+{q:"6. What is SIM-swap fraud?",a:["Replacing a damaged phone screen","Unauthorised transfer of a phone number to another SIM","Changing a mobile network package","Buying a new SIM card"],c:1,e:"SIM-swap fraud involves criminals taking control of a victim's mobile number, potentially intercepting calls and messages."},
+{q:"7. Why should you enable multi-factor authentication (MFA)?",a:["It makes your screen brighter","It adds another layer of account protection","It removes the need for updates","It shares your password securely"],c:1,e:"MFA adds an additional verification step, making unauthorised account access more difficult."},
+{q:"8. What should you do when using public Wi-Fi?",a:["Access every banking link you receive","Share passwords with other users","Use caution and avoid sensitive transactions on untrusted networks","Turn off all security settings"],c:2,e:"Use trusted networks where possible. Avoid sensitive activity on untrusted Wi-Fi and keep your device security enabled."},
+{q:"9. What is ransomware?",a:["Software that backs up files","Malicious software that locks or encrypts data and demands payment","A social media platform","A computer cleaning tool"],c:1,e:"Ransomware is malicious software that can deny access to data or systems and demand a ransom."},
+{q:"10. What should you do if you suspect you have been scammed online?",a:["Delete all evidence immediately","Send more money to recover the first payment","Preserve evidence and report the incident to the relevant institution or authorities","Ignore all bank notifications"],c:2,e:"Keep messages, transaction details and other evidence. Contact your bank promptly if money or banking information is involved, and report the incident through appropriate official channels."},
+{q:"11. What is a data breach?",a:["Unauthorised access to, disclosure of or exposure of information","A routine software update","A stronger password","A computer shutdown"],c:0,e:"A data breach involves information being accessed, disclosed, altered or exposed without authorisation."},
+{q:"12. How can you help protect children online?",a:["Allow unrestricted access to every website","Discuss online risks, use appropriate safety settings and encourage reporting concerns","Tell them never to ask questions","Share their personal details publicly"],c:1,e:"Open communication, age-appropriate supervision and privacy settings can help children navigate the internet more safely."}
+];
+
+const container = document.getElementById("questions");
+quiz.forEach((item,i)=>{
+ const section=document.createElement("div");
+ section.className="question";
+ const question=document.createElement("p");
+ question.textContent=item.q;
+ section.appendChild(question);
+ item.a.forEach((answer,j)=>{
+  const label=document.createElement("label");
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="q"+i;
+  radio.value=j;
+  radio.required=true;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(answer));
+  section.appendChild(label);
+ });
+ container.appendChild(section);
+});
+
+document.getElementById("quizForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ let score=0;
+ let feedback="";
+ quiz.forEach((item,i)=>{
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(selected && Number(selected.value)===item.c){
+   score++;
+   feedback+="<p>Question "+(i+1)+": Correct. "+item.e+"</p>";
+  }else{
+   feedback+="<p>Question "+(i+1)+": Incorrect. "+item.e+"</p>";
+  }
+ });
+ const percent=Math.round(score/quiz.length*100);
+ let message=percent>=80?"Excellent work! You demonstrate a strong understanding of these cybersecurity topics.":percent>=50?"Good effort. Review the explanations to strengthen your knowledge.":"Keep learning. Review the explanations and try the quiz again.";
+ const result=document.getElementById("result");
+ result.innerHTML="<h2>Your Result: "+score+" / "+quiz.length+" ("+percent+"%)</h2><p>"+message+"</p><hr>"+feedback;
+ result.style.display="block";
+ result.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+document.getElementById("resetBtn").addEventListener("click",function(){
+ document.getElementById("quizForm").reset();
+ const result=document.getElementById("result");
+ result.style.display="none";
+ result.innerHTML="";
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
