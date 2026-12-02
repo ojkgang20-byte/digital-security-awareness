@@ -6,7 +6,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Digital Security Awareness promotes cybersecurity education, cybercrime prevention and digital safety in South Africa.">
 <title>Digital Security Awareness | DSA</title>
+/* Mobile navigation menu */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: #00eaff;
+  border: 2px solid #00eaff;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 26px;
+  cursor: pointer;
+}
 
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    margin: 12px auto;
+  }
+
+  nav#mainNav {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  nav#mainNav.active {
+    display: flex;
+  }
+
+  nav#mainNav a {
+    display: block;
+    padding: 8px;
+  }
+}
 <style>
 * {
   margin: 0;
