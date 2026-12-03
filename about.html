@@ -28,11 +28,24 @@ header {
     box-shadow: 0 2px 10px rgba(15, 45, 75, 0.07);
 }
 
-header h2 {
-    color: #123456;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin-bottom: 12px;
 }
 
+.brand h2 {
+    color: #123456;
+    margin: 0;
+}
+
+.site-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+}
 nav a {
     color: #123456;
     text-decoration: none;
@@ -144,7 +157,11 @@ footer p {
 <body>
 
 <header>
+<div class="brand">
+<img src="dsa-logo.png" alt="Digital Security Awareness Logo" class="site-logo">
 <h2>DSA | DIGITAL SECURITY AWARENESS</h2>
+</div>
+
 <nav>
 <a href="index.html">Home</a>
 <a href="about.html">About DSA</a>
