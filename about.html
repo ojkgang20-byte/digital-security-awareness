@@ -16,76 +16,127 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #071426;
-    color: #eef7ff;
+    background: #ffffff;
+    color: #26384a;
     line-height: 1.7;
 }
 
 header {
-    background: #0c2039;
+    background: #ffffff;
     padding: 25px 8%;
-    border-bottom: 2px solid #42c7f5;
+    border-bottom: 2px solid #1769aa;
+    box-shadow: 0 2px 10px rgba(15, 45, 75, 0.07);
 }
 
 header h2 {
-    color: #42c7f5;
+    color: #123456;
     margin-bottom: 12px;
 }
 
 nav a {
-    color: white;
+    color: #123456;
     text-decoration: none;
     margin-right: 15px;
     display: inline-block;
+    font-weight: 600;
+    padding: 5px 0;
 }
 
 nav a:hover {
-    color: #42c7f5;
+    color: #1769aa;
 }
 
 .hero {
     text-align: center;
-    padding: 65px 20px;
-    background: linear-gradient(135deg, #102d4d, #071426);
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #f3f8fd, #ffffff);
+    border-bottom: 1px solid #e1ebf4;
 }
 
 .hero h1 {
-    color: #42c7f5;
+    color: #123456;
     font-size: 38px;
     margin-bottom: 15px;
+}
+
+.hero p {
+    color: #42617d;
+    font-size: 18px;
 }
 
 .container {
     max-width: 1000px;
     margin: auto;
-    padding: 40px 20px;
+    padding: 45px 20px;
 }
 
 .card {
-    background: #102640;
+    background: #ffffff;
     padding: 28px;
     margin-bottom: 25px;
-    border-radius: 12px;
-    border: 1px solid #24496b;
+    border-radius: 10px;
+    border: 1px solid #dce7f1;
+    box-shadow: 0 4px 14px rgba(15, 45, 75, 0.05);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(66, 199, 245, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 45, 75, 0.10);
 }
 
-h2 {
-    color: #42c7f5;
+.card h2 {
+    color: #123456;
     margin-bottom: 12px;
+    border-left: 4px solid #1769aa;
+    padding-left: 12px;
+}
+
+.card p {
+    margin-bottom: 12px;
+}
+
+.card ul {
+    padding-left: 25px;
+}
+
+.card li {
+    margin-bottom: 8px;
 }
 
 footer {
     text-align: center;
-    background: #0c2039;
-    padding: 25px;
-    border-top: 1px solid #42c7f5;
-    color: #b8d2e8;
+    background: #f3f8fd;
+    padding: 28px 20px;
+    border-top: 2px solid #1769aa;
+    color: #425b73;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 20px;
+    }
+
+    nav a {
+        margin-right: 10px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .card {
+        padding: 22px;
+    }
 }
 </style>
 </head>
@@ -103,6 +154,7 @@ footer {
 <a href="quizzes.html">Quizzes</a>
 <a href="report-cybercrime.html">Report Cybercrime</a>
 <a href="resources.html">Resources</a>
+<a href="scam-alerts.html">Scam Alerts</a>
 <a href="contact.html">Contact</a>
 </nav>
 </header>
