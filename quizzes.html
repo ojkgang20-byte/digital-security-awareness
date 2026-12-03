@@ -5,30 +5,143 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cybersecurity Awareness Quiz | DSA</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:#eaf7ff;line-height:1.6}
-header{background:#0b2038;padding:25px 18px;text-align:center;border-bottom:2px solid #00c8e8}
-header h1{color:#00d5f2;margin:0}
-header p{color:#c4dce9}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;padding:14px;background:#102943}
-nav a{color:#62e5f5;text-decoration:none;font-weight:bold}
-nav a:hover{color:white}
-.container{max-width:900px;margin:30px auto;padding:0 18px}
-.panel{background:#102943;border:1px solid #1c4965;border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:0 8px 22px #0005}
-h2{color:#55e2f3}
-.question{padding:17px;margin:16px 0;background:#0a1d32;border-radius:10px;border-left:3px solid #00c8e8}
-.question p{font-weight:bold;margin-top:0}
-label{display:block;padding:8px;margin:5px 0;border-radius:7px;cursor:pointer}
-label:hover{background:#173b57}
-input{margin-right:9px;accent-color:#00c8e8}
-button{background:#00c8e8;color:#061526;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
-button:hover{background:#7cecff;transform:translateY(-2px)}
-#result{display:none;background:#092f43;padding:20px;border-radius:10px;margin-top:20px}
-.feedback{color:#bcefff}
-footer{text-align:center;padding:25px;color:#a9c5d6;border-top:1px solid #1c4965;margin-top:40px}
-.small{color:#b7d0df;font-size:.94rem}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #243447;
+  line-height: 1.7;
+}
+header {
+  background: #ffffff;
+  padding: 30px 18px;
+  text-align: center;
+  border-bottom: 3px solid #1769aa;
+}
+header h1 {
+  color: #102b4e;
+  margin: 0;
+}
+header p {
+  color: #526579;
+}
+header strong {
+  color: #1769aa;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #d8e3ed;
+}
+nav a {
+  color: #102b4e;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+nav a:hover {
+  background: #eaf4fc;
+  color: #1769aa;
+}
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+.panel {
+  background: #ffffff;
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 14px rgba(16, 43, 78, .07);
+}
+h2 {
+  color: #102b4e;
+}
+.question {
+  padding: 17px;
+  margin: 16px 0;
+  background: #f3f7fb;
+  border-radius: 9px;
+  border-left: 4px solid #1769aa;
+}
+.question p {
+  font-weight: bold;
+  margin-top: 0;
+  color: #102b4e;
+}
+label {
+  display: block;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 7px;
+  cursor: pointer;
+  color: #425466;
+}
+label:hover {
+  background: #e7f2fb;
+}
+input {
+  margin-right: 9px;
+  accent-color: #1769aa;
+}
+button {
+  background: #1769aa;
+  color: #ffffff;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 5px 8px 0;
+}
+button:hover {
+  background: #102b4e;
+}
+#result {
+  display: none;
+  background: #eef6fc;
+  border: 1px solid #d5e6f3;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+.feedback {
+  color: #425466;
+}
+.small {
+  color: #526579;
+  font-size: .94rem;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #526579;
+  background: #f3f7fb;
+  border-top: 1px solid #d8e3ed;
+  margin-top: 40px;
+}
+@media(max-width:600px) {
+  .container {
+    padding: 0 13px;
+  }
+  .panel {
+    padding: 18px;
+  }
+}
 </style>
+
 </head>
 <body>
 <header>
