@@ -5,37 +5,232 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact DSA | Digital Security Awareness</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:#eaf7ff;line-height:1.7}
-header{text-align:center;background:#0b2038;padding:35px 18px;border-bottom:2px solid #00c8e8}
-header h1{color:#00d5f2;margin:0}
-header p{color:#c4dce9}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;padding:15px;background:#102943}
-nav a{color:#62e5f5;text-decoration:none;font-weight:bold}
-nav a:hover{color:white}
-.container{max-width:1050px;margin:30px auto;padding:0 18px}
-.panel{background:#102943;border:1px solid #1c4965;border-radius:14px;padding:25px;margin-bottom:22px;box-shadow:0 8px 22px #0005}
-h2{color:#55e2f3}
-.hero{text-align:center;padding:30px 20px}
-.hero h2{font-size:1.8rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#0a1d32;border:1px solid #1c4965;border-radius:14px;padding:22px;text-align:center;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-7px);box-shadow:0 12px 25px #00c8e833}
-.social-icon{width:75px;height:75px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:44px;font-weight:bold}
-.facebook{background:#1877F2;color:white}
-.whatsapp{background:#25D366;color:white;border-radius:50%}
-.youtube{background:#FF0000;color:white}
-.email-icon{background:#00c8e8;color:#061526}
-.card h3{margin:8px 0}
-.card p{color:#b7d0df}
-.btn{display:inline-block;padding:11px 17px;background:#00c8e8;color:#061526;text-decoration:none;border-radius:8px;font-weight:bold;margin-top:10px;border:0;cursor:pointer}
-.btn:hover{background:#7cecff}
-.email{color:#65eaff;overflow-wrap:anywhere}
-.note{color:#b7d0df;font-size:.95rem}
-footer{text-align:center;padding:25px;color:#a9c5d6;border-top:1px solid #1c4965;margin-top:40px}
-@media(max-width:600px){.hero h2{font-size:1.4rem}.panel{padding:18px}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #26384a;
+  line-height: 1.7;
+}
+
+header {
+  text-align: center;
+  background: #ffffff;
+  padding: 35px 18px;
+  border-bottom: 3px solid #1769aa;
+  box-shadow: 0 2px 8px rgba(20, 45, 75, 0.08);
+}
+
+header h1 {
+  color: #12345a;
+  margin: 0 0 10px;
+}
+
+header p {
+  color: #40566d;
+}
+
+header strong {
+  color: #1769aa;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 17px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #d8e5f0;
+}
+
+nav a {
+  color: #173c63;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #1479c9;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d8e5f0;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(20, 45, 75, 0.06);
+}
+
+h2 {
+  color: #123c67;
+  margin-bottom: 18px;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 25px;
+  background: #edf6ff;
+  border-color: #d5e6f5;
+}
+
+.hero h2 {
+  font-size: 1.8rem;
+  color: #12345a;
+}
+
+.hero p {
+  color: #40566d;
+  max-width: 850px;
+  margin: 12px auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d8e5f0;
+  border-top: 3px solid #2479b9;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(20, 45, 75, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(20, 45, 75, 0.10);
+}
+
+.social-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 44px;
+  font-weight: bold;
+}
+
+.facebook {
+  background: #1877F2;
+  color: white;
+}
+
+.whatsapp {
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+}
+
+.youtube {
+  background: #FF0000;
+  color: white;
+}
+
+.email-icon {
+  background: #1769aa;
+  color: white;
+}
+
+.card h3 {
+  color: #164a78;
+  margin: 8px 0;
+}
+
+.card p {
+  color: #46596c;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 17px;
+  background: #1769aa;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-top: 10px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #104d80;
+}
+
+.email {
+  color: #1769aa;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: #52677b;
+  font-size: 0.95rem;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #52677b;
+  background: #f2f7fc;
+  border-top: 2px solid #d5e6f5;
+  margin-top: 40px;
+}
+
+footer strong {
+  color: #123c67;
+}
+
+@media (max-width: 600px) {
+  .hero h2 {
+    font-size: 1.4rem;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+}
 </style>
+
 </head>
 <body>
 
