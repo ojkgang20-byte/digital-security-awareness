@@ -6,122 +6,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Digital Security Awareness Learning Centre: educational resources on cybersecurity, cybercrime prevention, digital safety and emerging technologies in South Africa.">
 <title>Learning Centre | Digital Security Awareness</title>
+
 <style>
 :root {
-  --navy:#071426;
-  --blue:#168bd0;
-  --cyan:#42c7f5;
-  --panel:#102943;
-  --muted:#b8c8d9;
+  --navy: #102b4e;
+  --blue: #1769aa;
+  --cyan: #168bd0;
+  --panel: #ffffff;
+  --muted: #526579;
 }
-* {box-sizing:border-box;scroll-behavior:smooth}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--navy);
-  color:#f4f8fc;
-  line-height:1.7;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #243447;
+  line-height: 1.7;
 }
 header {
-  text-align:center;
-  padding:42px 20px;
-  background:linear-gradient(120deg,#06101f,#123d65);
-  border-bottom:2px solid var(--cyan);
+  text-align: center;
+  padding: 38px 20px;
+  background: #ffffff;
+  border-bottom: 3px solid var(--blue);
 }
 header h1 {
-  color:var(--cyan);
-  font-size:clamp(28px,5vw,43px);
-  margin:0 0 8px;
+  color: var(--navy);
+  font-size: clamp(28px, 5vw, 43px);
+  margin: 0 0 8px;
 }
-header p {color:var(--muted);margin:5px}
+header p {
+  color: #526579;
+  margin: 5px;
+}
 nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  padding:13px;
-  background:#0b1d32;
-  border-bottom:1px solid #244762;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px;
+  background: #ffffff;
+  border-bottom: 1px solid #d8e3ed;
 }
 nav a {
-  color:white;
-  text-decoration:none;
-  padding:8px 12px;
-  border-radius:6px;
-  font-size:14px;
+  color: var(--navy);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
 }
-nav a:hover {background:var(--blue)}
-.container {max-width:1150px;margin:auto;padding:25px 18px}
+nav a:hover {
+  background: #eaf4fc;
+  color: var(--blue);
+}
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 18px;
+}
 .hero {
-  padding:30px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#10385a,#0c2038);
-  box-shadow:0 12px 30px rgba(0,0,0,.25);
-  margin:22px 0;
+  padding: 30px;
+  border-radius: 12px;
+  background: #eef6fc;
+  border: 1px solid #d5e6f3;
+  margin: 22px 0;
 }
-.hero h2 {color:var(--cyan);margin-top:0}
+.hero h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
 h2.section-title {
-  color:var(--cyan);
-  border-bottom:1px solid #315878;
-  padding-bottom:9px;
-  margin-top:42px;
+  color: var(--navy);
+  border-bottom: 2px solid #d5e6f3;
+  padding-bottom: 9px;
+  margin-top: 42px;
 }
-h3 {color:#8edfff}
-p,li {color:#d5e1ed}
+h3 {
+  color: var(--navy);
+}
+p, li {
+  color: #425466;
+}
 .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
-  gap:17px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 17px;
 }
 .card {
-  background:var(--panel);
-  border:1px solid #244967;
-  padding:20px;
-  border-radius:12px;
-  transition:transform .25s,box-shadow .25s,border-color .25s;
+  background: #ffffff;
+  border: 1px solid #dce5ed;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(16, 43, 78, .06);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
 }
 .card:hover {
-  transform:translateY(-5px) perspective(700px) rotateX(2deg);
-  box-shadow:0 14px 28px rgba(0,0,0,.35);
-  border-color:var(--cyan);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(16, 43, 78, .10);
+  border-color: #9fc8e5;
 }
-.card h3 {margin-top:0}
+.card h3 {
+  margin-top: 0;
+}
 .label {
-  display:inline-block;
-  background:#164c70;
-  color:#b9edff;
-  padding:3px 10px;
-  border-radius:20px;
-  font-size:12px;
+  display: inline-block;
+  background: #e7f2fb;
+  color: #145b91;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
 }
 .notice {
-  background:#102b43;
-  border-left:4px solid var(--cyan);
-  padding:15px 18px;
-  border-radius:6px;
-  margin:20px 0;
+  background: #eef6fc;
+  border-left: 4px solid var(--blue);
+  padding: 15px 18px;
+  border-radius: 6px;
+  margin: 20px 0;
+  color: #334b62;
 }
 a.resource {
-  color:var(--cyan);
-  text-decoration:none;
-  font-weight:bold;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
 }
-a.resource:hover {text-decoration:underline}
+a.resource:hover {
+  text-decoration: underline;
+}
 footer {
-  text-align:center;
-  background:#040d18;
-  padding:25px 15px;
-  margin-top:45px;
-  border-top:1px solid #244967;
-  color:var(--muted);
+  text-align: center;
+  background: #f3f7fb;
+  padding: 25px 15px;
+  margin-top: 45px;
+  border-top: 1px solid #d8e3ed;
+  color: #526579;
 }
-footer strong {color:var(--cyan)}
+footer strong {
+  color: var(--navy);
+}
 @media(max-width:600px) {
-  nav {position:static}
-  .hero {padding:21px}
-  .container {padding:18px 13px}
+  nav {
+    position: static;
+  }
+  .hero {
+    padding: 21px;
+  }
+  .container {
+    padding: 18px 13px;
+  }
 }
 </style>
+
 </head>
 <body>
 
