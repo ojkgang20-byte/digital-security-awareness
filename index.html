@@ -116,6 +116,16 @@ header {
   font-size: 22px;
   font-weight: bold;
   letter-spacing: .5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
 }
 
 nav {
@@ -436,7 +446,10 @@ footer strong {
 <body>
 
 <header>
-  <div class="brand">DSA | DIGITAL SECURITY AWARENESS</div>
+  <div class="brand">
+    <img src="dsa-logo.png" alt="Digital Security Awareness Logo" class="site-logo">
+    <span>DSA | DIGITAL SECURITY AWARENESS</span>
+  </div>
 
   <nav>
     <a href="index.html">Home</a>
