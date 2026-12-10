@@ -28,72 +28,82 @@ body {
   position: relative;
 }
 
-/* FULL-PAGE 3D EARTH BACKGROUND */
 
-body::before {
-  content: "";
-  position: fixed;
-  z-index: -2;
-  width: min(115vw, 115vh);
-  height: min(115vw, 115vh);
-  min-width: 700px;
-  min-height: 700px;
+/* MODERN DIGITAL EARTH BACKGROUND */
+
+body {
+  background: #ffffff;
+  color: #26384a;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 3D GLOBE DISPLAY AREA */
+
+.globe-stage {
+  position: absolute;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 34% 35%,
-      rgba(143,238,255,.95) 0%,
-      rgba(35,157,211,.9) 9%,
-      transparent 30%),
-    radial-gradient(ellipse at 38% 42%,
-      transparent 0 25%,
-      rgba(40,190,205,.8) 26%,
-      transparent 27%),
-    radial-gradient(ellipse at 60% 35%,
-      rgba(45,178,135,.85) 0 7%,
-      transparent 8%),
-    radial-gradient(ellipse at 65% 58%,
-      rgba(35,165,125,.85) 0 11%,
-      transparent 12%),
-    radial-gradient(ellipse at 42% 66%,
-      rgba(36,151,117,.8) 0 9%,
-      transparent 10%),
-    radial-gradient(circle at 35% 30%,
-      #4bbfe7 0%,
-      #0874ae 28%,
-      #06416f 58%,
-      #031b36 82%,
-      #010d20 100%);
-  box-shadow:
-    0 0 70px rgba(35,181,235,.5),
-    0 0 160px rgba(16,112,185,.3),
-    inset -65px -45px 100px rgba(0,0,0,.7),
-    inset 25px 20px 65px rgba(167,245,255,.25);
-  animation: earthFloat 18s ease-in-out infinite;
-}
-
-/* DIGITAL NETWORK OVERLAY */
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+  right: 3%;
+  transform: translateY(-50%);
+  width: min(52vw, 650px);
+  aspect-ratio: 1 / 1;
+  z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 25%, rgba(116,237,255,.8) 0 2px, transparent 5px),
-    radial-gradient(circle at 72% 35%, rgba(116,237,255,.8) 0 2px, transparent 5px),
-    radial-gradient(circle at 56% 70%, rgba(116,237,255,.8) 0 2px, transparent 5px),
-    radial-gradient(circle at 85% 75%, rgba(116,237,255,.8) 0 2px, transparent 5px),
-    repeating-linear-gradient(125deg,
-      transparent 0 120px,
-      rgba(83,205,245,.13) 121px,
-      transparent 123px);
-  opacity: .8;
 }
 
+.globe-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* SUBTLE DIGITAL ATMOSPHERE */
+
+.globe-stage::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 55%,
+    rgba(22,139,208,.09) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* HERO CONTENT ABOVE THE GLOBE */
+
+.hero {
+  isolation: isolate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* MOBILE GLOBE */
+
+@media (max-width: 850px) {
+  .globe-stage {
+    width: 75vw;
+    right: -18%;
+    opacity: .32;
+  }
+}
+
+@media (max-width: 650px) {
+  .globe-stage {
+    width: 100vw;
+    right: -25%;
+    top: 45%;
+    opacity: .22;
+  }
+}
+
+/* HEADER */
 /* HEADER */
 
 header {
@@ -219,17 +229,6 @@ nav a:hover {
 
 .hero-visual {
   display: none;
-}
-
-/* EARTH ANIMATION */
-
-@keyframes earthFloat {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -51%) scale(1.035);
-  }
 }
 
 /* CONTENT SECTIONS */
