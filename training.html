@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="DSA Training Academy provides cybersecurity awareness education, practical digital safety training and cybercrime prevention programmes in South Africa.">
+
+<title>DSA Training Academy | Digital Security Awareness</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #263747;
+  line-height: 1.7;
+}
+
+header {
+  background: #ffffff;
+  border-bottom: 3px solid #1769aa;
+  padding: 15px 6%;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.brand h2 {
+  color: #12345a;
+  font-size: 21px;
+}
+
+.brand p {
+  color: #1769aa;
+  font-size: 12px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #12345a;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  color: #168bd0;
+}
+
+.hero {
+  background: #f1f7fc;
+  padding: 55px 6%;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.hero h1 {
+  color: #102b4e;
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.tagline {
+  color: #1769aa;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+.button {
+  display: inline-block;
+  background: #1769aa;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 5px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.button:hover {
+  background: #102b4e;
+}
+
+section {
+  padding: 55px 6%;
+}
+
+.section-content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  color: #102b4e;
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  max-width: 750px;
+  margin: auto;
+}
+
+.intro {
+  background: #ffffff;
+}
+
+.objectives {
+  background: #f1f7fc;
+}
+
+.objective-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.objective {
+  background: #ffffff;
+  border: 1px solid #dce7f0;
+  border-left: 4px solid #1769aa;
+  padding: 22px;
+  border-radius: 7px;
+}
+
+.objective h3 {
+  color: #12345a;
+  margin-bottom: 8px;
+}
+
+.modules {
+  background: #ffffff;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.module-card {
+  border: 1px solid #dce7f0;
+  border-radius: 9px;
+  padding: 24px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  transition: 0.2s;
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+}
+
+.module-number {
+  color: #168bd0;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.module-card h3 {
+  color: #102b4e;
+  margin-bottom: 10px;
+}
+
+.module-card p {
+  margin-bottom: 12px;
+}
+
+.module-card a {
+  color: #1769aa;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.module-card a:hover {
+  text-decoration: underline;
+}
+
+.audience {
+  background: #f1f7fc;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.audience-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #dce7f0;
+}
+
+.audience-card h3 {
+  color: #12345a;
+  margin-bottom: 8px;
+}
+
+.assessment {
+  background: #ffffff;
+  text-align: center;
+}
+
+.assessment-box {
+  max-width: 850px;
+  margin: auto;
+  background: #f1f7fc;
+  padding: 35px;
+  border-radius: 10px;
+  border: 1px solid #dce7f0;
+}
+
+.assessment-box h2 {
+  color: #102b4e;
+  margin-bottom: 15px;
+}
+
+footer {
+  background: #102b4e;
+  color: #ffffff;
+  padding: 30px 6%;
+  text-align: center;
+}
+
+footer a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+@media(max-width: 850px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .objective-grid,
+  .audience-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .module-grid,
+  .objective-grid,
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 40px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+
+    <div class="brand">
+      <img src="dsa-logo.png" alt="DSA Logo">
+      <div>
+        <h2>DSA | DIGITAL SECURITY AWARENESS</h2>
+        <p>Knowledge • Awareness • Protection</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About DSA</a>
+      <a href="founder.html">Founder</a>
+      <a href="cybercrime.html">Cybercrime</a>
+      <a href="learning-centre.html">Learning Centre</a>
+      <a href="training.html" class="active">Training Academy</a>
+      <a href="quizzes.html">Quizzes</a>
+      <a href="report-cybercrime.html">Report Cybercrime</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+
+    <div>
+      <p class="tagline">DSA CYBERSECURITY EDUCATION</p>
+
+      <h1>DSA Cybersecurity Awareness Training Academy</h1>
+
+      <p>
+        Building a safer digital South Africa through education,
+        awareness and practical cybersecurity knowledge.
+      </p>
+
+      <p>
+        Our training programme aims to equip individuals,
+        communities, schools and businesses with the knowledge
+        and skills to recognise cyber threats, prevent cybercrime
+        and protect themselves online.
+      </p>
+
+      <a href="#training-modules" class="button">
+        Explore Training Modules
+      </a>
+    </div>
+
+    <div>
+      <img
+        src="training-classroom.png"
+        alt="Cybersecurity awareness training classroom"
+      >
+    </div>
+
+  </div>
+</div>
+
+<section class="intro">
+  <div class="section-content">
+
+    <div class="section-heading">
+      <h2>About the Training Academy</h2>
+      <p>
+        Digital Security Awareness is committed to promoting
+        responsible digital behaviour and strengthening public
+        understanding of cybercrime and online security.
+      </p>
+    </div>
+
+    <p>
+      The DSA Training Academy is an educational initiative
+      designed to make cybersecurity knowledge accessible
+      and understandable. Through structured learning modules,
+      practical examples and awareness activities, participants
+      will learn how to identify digital threats and make safer
+      decisions when using technology.
+    </p>
+
+    <p style="margin-top:15px;">
+      The programme is intended for general awareness and
+      educational purposes. It does not replace accredited
+      professional qualifications or formal law-enforcement training.
+    </p>
+
+  </div>
+</section>
+
+<section class="objectives">
+  <div class="section-content">
+
+    <div class="section-heading">
+      <h2>Training Objectives</h2>
+      <p>What participants should gain from the programme.</p>
+    </div>
+
+    <div class="objective-grid">
+
+      <div class="objective">
+        <h3>Recognise Cyber Threats</h3>
+        <p>Understand common cybercrime methods, warning signs and online risks.</p>
+      </div>
+
+      <div class="objective">
+        <h3>Protect Personal Information</h3>
+        <p>Learn practical ways to protect personal, financial and organisational information.</p>
+      </div>
+
+      <div class="objective">
+        <h3>Prevent Online Fraud</h3>
+        <p>Recognise suspicious messages, fraudulent websites and impersonation scams.</p>
+      </div>
+
+      <div class="objective">
+        <h3>Improve Digital Safety</h3>
+        <p>Develop safer habits when using social media, mobile devices and online services.</p>
+      </div>
+
+      <div class="objective">
+        <h3>Understand Cybercrime</h3>
+        <p>Develop a better understanding of cybercriminal behaviour and digital risks.</p>
+      </div>
+
+      <div class="objective">
+        <h3>Report Suspicious Activity</h3>
+        <p>Understand where and how to report suspected cybercrime.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="modules" id="training-modules">
+  <div class="section-content">
+
+    <div class="section-heading">
+      <h2>Cybersecurity Training Modules</h2>
+      <p>
+        Explore our eight core learning areas.
+        Each module will contain educational material,
+        practical examples and knowledge assessments.
+      </p>
+    </div>
+
+    <div class="module-grid">
+
+      <div class="module-card">
+        <div class="module-number">MODULE 01</div>
+        <h3>Introduction to Cybercrime</h3>
+        <p>
+          Understand cybercrime, its impact on society,
+          common terminology and the importance of digital safety.
+        </p>
+        <a href="cybercrime.html">Explore Cybercrime Centre →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 02</div>
+        <h3>Phishing and Online Scams</h3>
+        <p>
+          Learn how fraudulent emails, messages, websites
+          and online job advertisements deceive victims.
+        </p>
+        <a href="scam-alerts.html">Explore Scam Alerts →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 03</div>
+        <h3>Banking and Financial Fraud</h3>
+        <p>
+          Understand banking impersonation, payment fraud,
+          card-related scams and financial cybercrime prevention.
+        </p>
+        <a href="scam-alerts.html">Explore Scam Awareness →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 04</div>
+        <h3>Identity Theft</h3>
+        <p>
+          Learn how personal information can be misused
+          and how to reduce the risk of identity theft.
+        </p>
+        <a href="learning-centre.html">Visit Learning Centre →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 05</div>
+        <h3>Social Media Safety</h3>
+        <p>
+          Understand account security, privacy settings,
+          online impersonation and responsible social media use.
+        </p>
+        <a href="learning-centre.html">Visit Learning Centre →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 06</div>
+        <h3>WhatsApp and Mobile Security</h3>
+        <p>
+          Learn about account hijacking, verification codes,
+          suspicious links and mobile device protection.
+        </p>
+        <a href="scam-alerts.html">Explore Scam Alerts →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 07</div>
+        <h3>Artificial Intelligence and Cybercrime</h3>
+        <p>
+          Explore AI-enabled scams, deepfakes, impersonation
+          and responsible use of artificial intelligence.
+        </p>
+        <a href="cybercrime.html">Explore Cybercrime Centre →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="module-number">MODULE 08</div>
+        <h3>Reporting Cybercrime</h3>
+        <p>
+          Understand the importance of reporting incidents,
+          preserving relevant evidence and contacting the
+          appropriate authorities.
+        </p>
+        <a href="report-cybercrime.html">Reporting Resources →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="audience">
+  <div class="section-content">
+
+    <div class="section-heading">
+      <h2>Who Can Participate?</h2>
+      <p>
+        Our awareness programme aims to reach different
+        sectors of South African society.
+      </p>
+    </div>
+
+    <div class="audience-grid">
+
+      <div class="audience-card">
+        <h3>General Public</h3>
+        <p>Practical knowledge to stay safe online.</p>
+      </div>
+
+      <div class="audience-card">
+        <h3>Schools</h3>
+        <p>Digital safety awareness for learners and educators.</p>
+      </div>
+
+      <div class="audience-card">
+        <h3>Communities</h3>
+        <p>Community education and cybercrime prevention.</p>
+      </div>
+
+      <div class="audience-card">
+        <h3>Businesses</h3>
+        <p>Cybersecurity awareness for employees and organisations.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="assessment">
+  <div class="section-content">
+
+    <div class="assessment-box">
+      <h2>Test Your Cybersecurity Knowledge</h2>
+
+      <p>
+        Learning becomes more effective when knowledge
+        is tested. Visit our DSA Quiz Centre to assess
+        your understanding of cybercrime and digital safety.
+      </p>
+
+      <a href="quizzes.html" class="button">
+        Visit DSA Quiz Centre
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p><strong>DSA | Digital Security Awareness</strong></p>
+  <p>Knowledge • Awareness • Protection</p>
+  <p>Stay Alert. Stay Secure.</p>
+  <p>Building a Safer Digital World Through Knowledge.</p>
+  <p style="margin-top:15px;">
+    © 2026 Digital Security Awareness. All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>
