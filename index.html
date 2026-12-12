@@ -637,6 +637,26 @@ footer strong {
     // DIGITAL NETWORK EFFECT
   const networkGroup = new THREE.Group();
   scene.add(networkGroup);
+  
+ // DIGITAL PROTECTION SHIELD
+
+const shieldGeometry = new THREE.SphereGeometry(1.82, 48, 48);
+
+const shieldMaterial = new THREE.MeshBasicMaterial({
+  color: 0x18bfff,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.12,
+  depthWrite: false
+});
+
+const digitalShield = new THREE.Mesh(
+  shieldGeometry,
+  shieldMaterial
+);
+
+networkGroup.add(digitalShield);
+
     // GLOWING DIGITAL CONNECTION POINTS
   const nodeMaterial = new THREE.MeshBasicMaterial({
     color: 0x18bfff
