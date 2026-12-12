@@ -633,6 +633,7 @@ footer strong {
   scene.add(ambientLight);
 
   let earth = null;
+  let southAfricaGlow = null;
     // DIGITAL NETWORK EFFECT
   const networkGroup = new THREE.Group();
   scene.add(networkGroup);
@@ -724,7 +725,24 @@ southAfricaMarker.position.set(
   radius * Math.sin(phi) * Math.cos(theta)
 );
 
-networkGroup.add(southAfricaMarker);      
+networkGroup.add(southAfricaMarker);   
+  // SOUTH AFRICA PULSING GLOW
+const glowGeometry = new THREE.SphereGeometry(0.095, 24, 24);
+
+const glowMaterial = new THREE.MeshBasicMaterial({
+  color: 0x00cfff,
+  transparent: true,
+  opacity: 0.22,
+  depthWrite: false
+});
+
+southAfricaGlow = new THREE.Mesh(
+  glowGeometry,
+  glowMaterial
+);
+
+southAfricaGlow.position.copy(southAfricaMarker.position);
+networkGroup.add(southAfricaGlow);
     },
 
     undefined,
@@ -753,6 +771,15 @@ networkGroup.add(southAfricaMarker);
   requestAnimationFrame(animate);
 
   networkGroup.rotation.y += 0.0015;
+
+  if (southAfricaGlow) {
+    const pulse = 1 + Math.sin(Date.now() * 0.003) * 0.25;
+
+    southAfricaGlow.scale.set(pulse, pulse, pulse);
+
+    southAfricaGlow.material.opacity =
+      0.18 + Math.sin(Date.now() * 0.003) * 0.08;
+  }
 
   renderer.render(scene, camera);
 }
