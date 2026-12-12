@@ -703,7 +703,28 @@ for (let i = 0; i < networkNodes.length; i++) {
 
       earth = new THREE.Mesh(geometry, material);
 networkGroup.add(earth);
-      
+// SOUTH AFRICA HIGHLIGHT
+const southAfricaMarker = new THREE.Mesh(
+  new THREE.SphereGeometry(0.055, 24, 24),
+  new THREE.MeshBasicMaterial({
+    color: 0x00e5ff
+  })
+);
+
+const latitude = -29;
+const longitude = 25;
+const radius = 1.70;
+
+const phi = (90 - latitude) * Math.PI / 180;
+const theta = (longitude + 180) * Math.PI / 180;
+
+southAfricaMarker.position.set(
+  -radius * Math.sin(phi) * Math.sin(theta),
+  radius * Math.cos(phi),
+  radius * Math.sin(phi) * Math.cos(theta)
+);
+
+networkGroup.add(southAfricaMarker);      
     },
 
     undefined,
