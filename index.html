@@ -662,11 +662,13 @@ footer strong {
     networkGroup.add(node);
     networkNodes.push(node);
   }
-// DIGITAL GLOBAL CONNECTION LINES
+
+// CURVED DIGITAL GLOBAL CONNECTIONS
+
 const lineMaterial = new THREE.LineBasicMaterial({
   color: 0x18bfff,
   transparent: true,
-  opacity: 0.35
+  opacity: 0.45
 });
 
 for (let i = 0; i < networkNodes.length; i++) {
@@ -675,18 +677,32 @@ for (let i = 0; i < networkNodes.length; i++) {
   for (let j = 0; j < connections; j++) {
     const nextIndex = (i + j + 1) % networkNodes.length;
 
-    const points = [
-      networkNodes[i].position,
-      networkNodes[nextIndex].position
-    ];
+    const start = networkNodes[i].position;
+    const end = networkNodes[nextIndex].position;
 
-    const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+    const mid = new THREE.Vector3()
+      .addVectors(start, end)
+      .multiplyScalar(0.5)
+      .normalize()
+      .multiplyScalar(1.82);
+
+    const curve = new THREE.QuadraticBezierCurve3(
+      start,
+      mid,
+      end
+    );
+
+    const points = curve.getPoints(24);
+
+    const lineGeometry = new THREE.BufferGeometry()
+      .setFromPoints(points);
 
     const line = new THREE.Line(lineGeometry, lineMaterial);
 
     networkGroup.add(line);
   }
 }
+
   const loader = new THREE.TextureLoader();
 
   loader.load(
