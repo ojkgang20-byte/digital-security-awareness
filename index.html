@@ -73,7 +73,28 @@ body {
 .hero {
   isolation: isolate;
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.75;
 
+  background-image:
+    radial-gradient(circle at 75% 35%,
+      rgba(22,139,255,0.13), transparent 30%),
+    radial-gradient(circle at 25% 75%,
+      rgba(22,139,255,0.07), transparent 28%),
+    linear-gradient(rgba(22,139,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,139,255,0.025) 1px, transparent 1px);
+
+  background-size:
+    auto,
+    auto,
+    48px 48px,
+    48px 48px;
+}
 .hero-content {
   position: relative;
   z-index: 2;
