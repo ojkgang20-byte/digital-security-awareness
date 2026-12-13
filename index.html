@@ -172,6 +172,78 @@ nav a:hover {
   color: #0878bd;
 }
 
+/* DSA DROPDOWN NAVIGATION */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.main-nav a,
+.dropdown-toggle {
+  color: #26384a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: block;
+  list-style: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 5px 0;
+}
+
+.dropdown-toggle::-webkit-details-marker {
+  display: none;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(0,0,0,.15);
+  border-top: 3px solid #0878bd;
+  z-index: 20;
+}
+
+.dropdown[open] > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 15px;
+}
+
+.dropdown-menu a:hover {
+  background: #eef7ff;
+}
+
+.main-nav .report-link {
+  background: #175b91;
+  color: #ffffff;
+  padding: 9px 14px;
+  border-radius: 5px;
+}
+
+.main-nav .report-link:hover {
+  background: #0d416c;
+  color: #ffffff;
+}
+
+
 /* HERO */
 
 .hero {
@@ -412,6 +484,22 @@ footer strong {
     margin-top: 18px;
     gap: 12px;
   }
+    .main-nav {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border-top: 2px solid #0878bd;
+    margin-top: 5px;
+  }
 
   nav a {
     font-size: 13px;
@@ -463,18 +551,34 @@ footer strong {
     <span>DSA | DIGITAL SECURITY AWARENESS</span>
   </div>
 
-  <nav>
-    <a href="index.html">Home</a>
+ 
+<nav class="main-nav">
+  <a href="index.html">Home</a>
+
+ <details class="dropdown">
+  <summary class="dropdown-toggle">About ▾</summary>
+  <div class="dropdown-menu">
     <a href="about.html">About DSA</a>
     <a href="founder.html">Founder</a>
+  </div>
+</details>
+
+ <details class="dropdown">
+  <summary class="dropdown-toggle">Explore ▾</summary>
+  <div class="dropdown-menu">
     <a href="cybercrime.html">Cybercrime Centre</a>
     <a href="learning-centre.html">Learning Centre</a>
-    <a href="training.html">Training Academy</a>
     <a href="quizzes.html">Quizzes</a>
-    <a href="report-cybercrime.html">Report Cybercrime</a>
-    <a href="resources.html">Resources</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+  </div>
+</details>
+
+  <a href="training.html">Training Academy</a>
+  <a href="resources.html">Resources</a>
+  <a href="search.html">Search</a>
+  <a href="contact.html">Contact</a>
+  <a href="report-cybercrime.html" class="report-link">Report Cybercrime</a>
+</nav>
+
 </header>
 
 <section class="hero">
