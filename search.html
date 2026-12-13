@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Search Digital Security Awareness for cybersecurity education, cybercrime prevention and digital safety information.">
+<title>Search | Digital Security Awareness</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f8fc;
+  color: #26384a;
+  line-height: 1.7;
+}
+
+header {
+  background: #ffffff;
+  padding: 20px 7%;
+  border-bottom: 3px solid #174a78;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+
+.brand {
+  color: #173f68;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.brand a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  max-width: 900px;
+  margin: 65px auto;
+  padding: 0 20px;
+}
+
+.search-panel {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(20,55,85,.09);
+}
+
+h1 {
+  color: #173f68;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.intro {
+  color: #586a7b;
+  margin-bottom: 25px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  min-width: 200px;
+  padding: 15px;
+  border: 1px solid #bdcddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  background: #175b91;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0d416c;
+}
+
+#status {
+  margin-top: 25px;
+  color: #526477;
+}
+
+.result {
+  background: #ffffff;
+  border: 1px solid #dce6ef;
+  border-left: 4px solid #0878bd;
+  border-radius: 7px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+.result h2 {
+  color: #174a78;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.result p {
+  color: #526477;
+  font-size: 14px;
+}
+
+.result a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #0878bd;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.result a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #657587;
+  font-size: 13px;
+}
+
+footer a {
+  color: #0878bd;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 35px auto;
+  }
+
+  .search-panel {
+    padding: 25px 18px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <a href="index.html">DSA | DIGITAL SECURITY AWARENESS</a>
+  </div>
+</header>
+
+<main>
+  <section class="search-panel">
+    <h1>Search DSA</h1>
+
+    <p class="intro">
+      Find information about cybercrime, online threats,
+      digital safety and cybersecurity awareness.
+    </p>
+
+    <form class="search-form" id="searchForm">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Try phishing, identity theft or online scams..."
+        aria-label="Search DSA website"
+        required
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="status" aria-live="polite">
+      Enter a keyword to search the DSA website.
+    </div>
+
+    <div id="results"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Digital Security Awareness (DSA)</strong></p>
+  <p>Knowledge • Awareness • Protection</p>
+  <p><a href="index.html">Return to Homepage</a></p>
+  <p>© 2026 Digital Security Awareness. All rights reserved.</p>
+</footer>
+
+<script>
+const pages = [
+  "index.html",
+  "about.html",
+  "founder.html",
+  "cybercrime.html",
+  "learning-centre.html",
+  "training.html",
+  "quizzes.html",
+  "report-cybercrime.html",
+  "resources.html",
+  "contact.html",
+  "scam-alerts.html"
+];
+
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+const status = document.getElementById("status");
+const results = document.getElementById("results");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const query = input.value.trim().toLowerCase();
+
+  if (!query) return;
+
+  results.replaceChildren();
+  status.textContent = "Searching DSA pages. Please wait...";
+
+  const matches = [];
+
+  const pageResults = await Promise.all(
+    pages.map(async function(page) {
+      try {
+        const response = await fetch(page);
+
+        if (!response.ok) return null;
+
+        const html = await response.text();
+        const documentPage = new DOMParser().parseFromString(
+          html,
+          "text/html"
+        );
+
+        const title = documentPage.title || page;
+        const content = documentPage.body.textContent
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (content.toLowerCase().includes(query)) {
+          const position = content.toLowerCase().indexOf(query);
+          const start = Math.max(0, position - 100);
+          const snippet = content.slice(start, start + 240);
+
+          return { page, title, snippet };
+        }
+
+        return null;
+
+      } catch (error) {
+        return null;
+      }
+    })
+  );
+
+  pageResults.forEach(function(item) {
+    if (item) matches.push(item);
+  });
+
+  if (matches.length === 0) {
+    status.textContent =
+      "No matching results found. Try another keyword.";
+
+    return;
+  }
+
+  status.textContent =
+    matches.length + " matching page(s) found.";
+
+  matches.forEach(function(item) {
+    const article = document.createElement("article");
+    article.className = "result";
+
+    const heading = document.createElement("h2");
+    heading.textContent = item.title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item.snippet + "...";
+
+    const link = document.createElement("a");
+    link.href = item.page;
+    link.textContent = "Read more →";
+
+    article.append(heading, paragraph, link);
+    results.appendChild(article);
+  });
+});
+</script>
+
+</body>
+</html>
