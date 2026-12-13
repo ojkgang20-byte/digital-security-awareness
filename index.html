@@ -634,9 +634,29 @@ footer strong {
 
   let earth = null;
   let southAfricaGlow = null;
+
     // DIGITAL NETWORK EFFECT
   const networkGroup = new THREE.Group();
   scene.add(networkGroup);
+
+  // SOFT BLUE ATMOSPHERIC GLOW
+
+const atmosphereGeometry = new THREE.SphereGeometry(1.76, 64, 64);
+
+const atmosphereMaterial = new THREE.MeshBasicMaterial({
+  color: 0x168bff,
+  transparent: true,
+  opacity: 0.08,
+  side: THREE.BackSide,
+  depthWrite: false
+});
+
+const atmosphere = new THREE.Mesh(
+  atmosphereGeometry,
+  atmosphereMaterial
+);
+
+networkGroup.add(atmosphere);
   
  // DIGITAL PROTECTION SHIELD
 
