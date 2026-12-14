@@ -82,6 +82,7 @@ body {
   opacity: 0.75;
 
   background-image:
+    url("ethical-hacker.png"),
     radial-gradient(circle at 75% 35%,
       rgba(22,139,255,0.13), transparent 30%),
     radial-gradient(circle at 25% 75%,
@@ -89,7 +90,22 @@ body {
     linear-gradient(rgba(22,139,255,0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(22,139,255,0.025) 1px, transparent 1px);
 
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    repeat;
+
+  background-position:
+    left bottom,
+    center,
+    center,
+    center,
+    center;
+
   background-size:
+    48% 100%,
     auto,
     auto,
     48px 48px,
@@ -312,7 +328,6 @@ nav a:hover {
   background: #0d416c;
   transform: translateY(-2px);
 }
-
 /* HIDE THE OLD SMALL HERO GLOBE */
 
 .hero-visual {
