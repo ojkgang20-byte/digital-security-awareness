@@ -457,21 +457,78 @@ nav a:hover {
   letter-spacing: 1px;
 }
 
-/* FOOTER */
 
-footer {
-  background: rgba(255,255,255,.97);
-  padding: 35px 8%;
-  text-align: center;
+/* PROFESSIONAL DSA FOOTER */
+
+.site-footer {
+  background: #f4f8fc;
+  padding: 50px 8% 20px;
   color: #536579;
-  font-size: 13px;
+  font-size: 14px;
   border-top: 3px solid #174a78;
-  position: relative;
 }
 
-footer strong {
-  color: #173f68;
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
 }
+
+.footer-content h3 {
+  color: #173f68;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.footer-brand p {
+  margin-bottom: 10px;
+}
+
+.footer-brand strong {
+  color: #17639b;
+}
+
+.footer-links a,
+.footer-social a {
+  display: block;
+  color: #536579;
+  text-decoration: none;
+  margin-bottom: 9px;
+  transition: .2s;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+  color: #0878bd;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 35px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #d5e1ec;
+  text-align: center;
+  font-size: 12px;
+}
+
+.footer-bottom p {
+  margin-bottom: 5px;
+}
+
+@media (max-width: 650px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .site-footer {
+    padding: 35px 6% 20px;
+  }
+}
+
 
 /* TABLET */
 
@@ -738,12 +795,43 @@ footer strong {
   </div>
 </section>
 
-<footer>
-  <p><strong>Digital Security Awareness (DSA)</strong></p>
-  <p>Creating a Safer Digital World Through Knowledge</p>
-  <p>Stay Alert. Stay Secure.</p>
-  <p>© 2026 Digital Security Awareness. All rights reserved.</p>
+
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h3>Digital Security Awareness (DSA)</h3>
+      <p>Creating a Safer Digital World Through Knowledge.</p>
+      <p><strong>Knowledge • Awareness • Protection</strong></p>
+      <p>Founded by OJ Kgang</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="about.html">About DSA</a>
+      <a href="cybercrime.html">Cybercrime Centre</a>
+      <a href="learning-centre.html">Learning Centre</a>
+      <a href="training.html">Training Academy</a>
+      <a href="contact.html">Contact</a>
+      <a href="report-cybercrime.html">Report Cybercrime</a>
+    </div>
+
+    <div class="footer-social">
+      <h3>Connect with DSA</h3>
+      <a href="https://www.facebook.com/profile.php?id=61589210004414&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://whatsapp.com/channel/0029VbD4iNJ3wtbBOGTkOJ0W" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+      <a href="https://youtube.com/@ojkgang3291?si=OV_LfUpIfWz5" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="mailto:digitalsecurityawareness@gmail.com">Email DSA</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Digital Security Awareness. All rights reserved.</p>
+    <p>Stay Alert. Stay Secure.</p>
+  </div>
 </footer>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
